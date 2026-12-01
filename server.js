@@ -10,16 +10,41 @@ const cors = require("cors");
 const path = require("path");
 
 const app = express();
+const IS_PROD = process.env.NODE_ENV === "production";
 const PORT = process.env.PORT || 3000;
-const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/oneiros15";
-const JWT_SECRET = process.env.JWT_SECRET || "exp15-development-secret-change-in-production";
+const MONGO_URI = process.env.MONGO_URI || (IS_PROD ? "" : "mongodb://127.0.0.1:27017/oneiros15");
+const JWT_SECRET = process.env.JWT_SECRET || (IS_PROD ? "" : "exp15-development-secret-change-in-production");
 const COOKIE_NAME = "oneiros_token";
+const PUBLIC_ASSETS = {
+  "/": "index.html",
+  "/index.html": "index.html",
+  "/style.css": "style.css",
+  "/script.js": "script.js"
+};
 
+if (!MONGO_URI) {
+  console.error("MONGO_URI environment variable is required in production.");
+  process.exit(1);
+}
+if (!JWT_SECRET) {
+  console.error("JWT_SECRET environment variable is required in production.");
+  process.exit(1);
+}
+
+app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({ origin: true, credentials: true }));
+app.use(cors({
+  origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",").map(s => s.trim()) : !IS_PROD,
+  credentials: true
+}));
 app.use(express.json({ limit: "20kb" }));
 app.use(cookieParser());
-app.use(express.static(__dirname));
+
+for (const [routePath, fileName] of Object.entries(PUBLIC_ASSETS)) {
+  app.get(routePath, (request, response) => {
+    response.sendFile(path.join(__dirname, fileName));
+  });
+}
 
 const userSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true, maxlength: 100 },
@@ -94,7 +119,11 @@ app.post("/api/auth/login", async (request, response, next) => {
 });
 
 app.post("/api/auth/logout", (request, response) => {
-  response.clearCookie(COOKIE_NAME);
+  response.clearCookie(COOKIE_NAME, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: IS_PROD
+  });
   response.json({ ok: true });
 });
 
@@ -207,6 +236,14 @@ app.post("/api/ai/chat", requireAuth, async (request, response) => {
   }
 });
 
+app.get("/api/health", (request, response) => {
+  const connected = mongoose.connection.readyState === 1;
+  response.status(connected ? 200 : 503).json({
+    ok: connected,
+    database: connected ? "connected" : "disconnected"
+  });
+});
+
 app.use((error, request, response, next) => {
   console.error(error);
   if (error.name === "ValidationError") return response.status(400).json({ error: Object.values(error.errors).map(item => item.message).join(", ") });
@@ -214,8 +251,8 @@ app.use((error, request, response, next) => {
   response.status(500).json({ error: "Internal server error." });
 });
 
-mongoose.connect(MONGO_URI)
-  .then(() => app.listen(PORT, () => console.log(`ONEIROS full-stack server running at http://localhost:${PORT}`)))
+mongoose.connect(MONGO_URI, { serverSelectionTimeoutMS: 10000 })
+  .then(() => app.listen(PORT, () => console.log(`ONEIROS full-stack server running on port ${PORT}`)))
   .catch(error => {
     console.error("MongoDB connection failed:", error.message);
     process.exit(1);
