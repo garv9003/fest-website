@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONEIROS '27 — Manipal University Jaipur | Annual Cultural Fest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a href="#home" class="brand">
+    <div class="mark">MUJ</div>
+    <div class="brand-txt">
+      <strong>ONEIROS '27</strong>
+      <span>Manipal University Jaipur</span>
+    </div>
+  </a>
+
+  <nav>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#register" class="nav-cta">Register</a></li>
+      <li><button type="button" class="nav-cta" id="authBtn" style="background:none;cursor:pointer">Sign In</button></li>
+      <li><span class="nav-user-name" id="navUserName">Garv Agarwal</span></li>
+    </ul>
+  </nav>
+
+  <button class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-visual"></div>
+  <div class="wrap hero-content">
+    <div class="hero-badge">Directorate of Student Welfare presents</div>
+    <h1>ONEIROS<em>The Annual Cultural Festival · 2027</em></h1>
+    <p class="lead">
+      Three days of music, dance, drama, literature and art on the MUJ campus at Dehmi Kalan,
+      off the Jaipur-Ajmer Expressway. Where dreams take centre stage.
+    </p>
+    <div class="hero-btns">
+      <a href="#events" class="btn btn-primary">Explore Events</a>
+      <a href="#schedule" class="btn btn-secondary">View Schedule</a>
+    </div>
+
+    <div class="hero-stats">
+      <div><b>75+</b><span>Competitions</span></div>
+      <div><b>35K+</b><span>Footfall</span></div>
+      <div><b>₹8L+</b><span>Prize Pool</span></div>
+      <div><b>3</b><span>Days</span></div>
+    </div>
+  </div>
+
+  <div class="hero-countdown">
+    <div class="cd-label">Fest begins in</div>
+    <div class="count" id="countdown">
+      <div><b id="cd-d">--</b><span>Days</span></div>
+      <div><b id="cd-h">--</b><span>Hrs</span></div>
+      <div><b id="cd-m">--</b><span>Min</span></div>
+      <div><b id="cd-s">--</b><span>Sec</span></div>
+    </div>
+    <div class="cd-date">13 – 15 March 2027</div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="sec" id="events">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">The Line-Up</div>
+      <h2>Competitions &amp; Showcases</h2>
+      <p>From dance battles to literary duels — find your stage at ONEIROS.</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="dance">Dance</button>
+      <button data-filter="music">Music</button>
+      <button data-filter="drama">Drama</button>
+      <button data-filter="literary">Literary</button>
+      <button data-filter="art">Art &amp; Fashion</button>
+    </div>
+
+    <div class="event-grid" id="eventGrid"></div>
+  </div>
+</section>
+
+<!-- ================= SCHEDULE ================= -->
+<section class="schedule-sec" id="schedule">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Day by Day</div>
+      <h2>Festival Schedule</h2>
+      <p>Three days, one campus, zero clashes.</p>
+    </div>
+
+    <div class="day-tabs reveal" id="dayTabs">
+      <button class="active" data-day="1">Day 1 · 13 Mar</button>
+      <button data-day="2">Day 2 · 14 Mar</button>
+      <button data-day="3">Day 3 · 15 Mar</button>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about-sec" id="about">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <span class="kicker">About the University</span>
+      <h2>Manipal University Jaipur</h2>
+      <p>
+        Manipal University Jaipur (MUJ) is a multi-disciplinary private university established
+        in 2011 by the Manipal Education Group, which carries a legacy of over 71 years in
+        higher education. The 122-acre campus is located at Dehmi Kalan village, off the
+        Jaipur-Ajmer Expressway.
+      </p>
+      <p>
+        ONEIROS, organised by the Directorate of Student Welfare (DSW), is MUJ's annual
+        cultural festival — a three-day celebration of dance, drama, music, literature and art
+        that brings together thousands of students from across the country.
+      </p>
+      <ul class="about-list">
+        <li>NAAC A+ accredited — first state private university in Rajasthan to earn it</li>
+        <li>GRIHA 5-star rated green campus with LEED Platinum certified buildings</li>
+        <li>ONEIROS 2026 saw nearly 35,000 students and visitors across three days</li>
+        <li>Past editions featured performances by Navjot Ahuja, Tiger Pop, and Benny Dayal</li>
+      </ul>
+    </div>
+
+    <div class="about-panel reveal">
+      <div class="panel-icon">✦</div>
+      <blockquote>
+        "ONEIROS is not just the annual cultural fest of Manipal University Jaipur — it is a
+        thread of dreams woven across three days."
+      </blockquote>
+      <div class="attr">— Directorate of Student Welfare</div>
+      <div class="addr">
+        Manipal University Jaipur<br>
+        Dehmi Kalan, Off Jaipur-Ajmer Expressway<br>
+        Jaipur, Rajasthan — 303007<br>
+        dsw@jaipur.manipal.edu
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="register">
+  <div class="wrap cta-inner">
+    <h2>Registrations close 5 March 2027</h2>
+    <p>Slots are limited — register early to secure your spot.</p>
+    <button class="btn btn-primary" id="ctaBtn">Register Now</button>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h5>ONEIROS '27</h5>
+        <p>
+          The annual cultural festival of Manipal University Jaipur, Dehmi Kalan,
+          off Jaipur-Ajmer Expressway, Rajasthan — 303007.
+        </p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#events">All Events</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#about">About MUJ</a></li>
+          <li><a href="#register">Register</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:dsw@jaipur.manipal.edu">dsw@jaipur.manipal.edu</a></li>
+          <li><a href="tel:+911413999100">+91 141 399 9100</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2027 ONEIROS · Manipal University Jaipur. All rights reserved.</span>
+      <span>Dehmi Kalan, Jaipur-Ajmer Expressway, Rajasthan — 303007</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" id="closeModal" aria-label="Close">✕</button>
+    <div class="msub">ONEIROS '27</div>
+    <h3>Event Registration</h3>
+    <p class="mnote" id="modalEventName">Fill in your details to confirm your slot.</p>
+
+    <form id="regForm" novalidate>
+      <div class="field">
+        <label for="fname">Full Name</label>
+        <input type="text" id="fname" placeholder="e.g. Riya Kapoor" required>
+      </div>
+      <div class="field">
+        <label for="femail">Email Address</label>
+        <input type="email" id="femail" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="fphone">Phone Number</label>
+        <input type="tel" id="fphone" placeholder="10-digit mobile number" required>
+      </div>
+      <div class="field">
+        <label for="fcollege">College / Institution</label>
+        <input type="text" id="fcollege" placeholder="Your college name" required>
+      </div>
+      <div class="field">
+        <label for="fevent">Select Event</label>
+        <select id="fevent" required></select>
+      </div>
+      <button type="submit" class="btn btn-primary">Confirm Registration</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= AUTH MODAL ================= -->
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <button class="close" id="closeAuthModal" aria-label="Close">✕</button>
+    <div class="msub">ONEIROS '27</div>
+    <h3 id="authTitle">Sign In</h3>
+    <p class="mnote" id="authNote">Sign in to receive AI event recommendations.</p>
+    <form id="authForm" novalidate>
+      <div class="field" id="authNameField" hidden>
+        <label for="authName">Full Name</label>
+        <input type="text" id="authName" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="authEmail">Email Address</label>
+        <input type="email" id="authEmail" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="authPassword">Password</label>
+        <input type="password" id="authPassword" placeholder="Minimum 8 characters" required>
+      </div>
+      <button type="submit" class="btn btn-primary" id="authSubmit">Sign In</button>
+    </form>
+    <button type="button" class="nav-cta" id="authSwitch" style="margin-top:18px;width:100%">Create an account</button>
+  </div>
+</div>
+
+<!-- ================= AI CHAT ================= -->
+<section class="chat-panel" id="chatPanel" aria-label="ONEIROS AI assistant" hidden>
+  <div class="chat-header">
+    <div>
+      <strong>ONEIROS Assistant</strong>
+      <span>Ask about events and the festival</span>
+    </div>
+    <button type="button" class="chat-close" id="chatClose" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+    <p class="chat-message assistant">Hi! I can help with ONEIROS '27 events, schedule, and registration. Sign in first using the button at the top right.</p>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" maxlength="1000" placeholder="Ask a question..." aria-label="Your message" required>
+    <button type="submit" id="chatSend" aria-label="Send message">Send</button>
+  </form>
+</section>
+<button type="button" class="chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel">
+  <span aria-hidden="true">✦</span> Ask AI
+</button>
+
+<!-- ================= TOAST ================= -->
+<div class="toast" id="toast">
+  <b>Registration received</b>
+  <span id="toastMsg">We'll email your confirmation shortly.</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
